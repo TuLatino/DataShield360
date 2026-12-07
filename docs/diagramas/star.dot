@@ -1,0 +1,10 @@
+graph Star {
+  graph [rankdir=TB, nodesep=0.7, ranksep=0.9, dpi=200, bgcolor="white", splines=line];
+  node [shape=plaintext, fontname="Calibri", fontsize=11]; edge [color="#444444", penwidth=1.4, fontname="Calibri", fontsize=11];
+  Fact [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#C55A11"><TR><TD BGCOLOR="#C55A11"><FONT COLOR="white"><B>FactVentas</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> sk_fact</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> sk_tiempo, sk_producto, sk_sucursal</TD></TR><TR><TD ALIGN="LEFT">id_venta (degenerada), id_detalle</TD></TR><TR><TD ALIGN="LEFT"><I>cantidad, monto_bruto, monto_descuento,</I></TD></TR><TR><TD ALIGN="LEFT"><I>monto_neto, costo_total, margen</I></TD></TR></TABLE>>];
+  T [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>DimTiempo</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> sk_tiempo (AAAAMMDD)</TD></TR><TR><TD ALIGN="LEFT">fecha, anio, trimestre, mes</TD></TR><TR><TD ALIGN="LEFT">nombre_mes, dia, dia_semana</TD></TR><TR><TD ALIGN="LEFT">es_fin_semana, temporada</TD></TR></TABLE>>];
+  P [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>DimProducto</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> sk_producto</TD></TR><TR><TD ALIGN="LEFT">id_producto (negocio)</TD></TR><TR><TD ALIGN="LEFT">nombre_producto, categoria</TD></TR><TR><TD ALIGN="LEFT">precio_lista, costo_unitario</TD></TR></TABLE>>];
+  S [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>DimSucursal</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> sk_sucursal</TD></TR><TR><TD ALIGN="LEFT">id_sucursal (negocio)</TD></TR><TR><TD ALIGN="LEFT">nombre_sucursal, ciudad, region</TD></TR></TABLE>>];
+  T -- Fact [label="1 : N"]; Fact -- P [label="N : 1"]; Fact -- S [label="N : 1"];
+  {rank=same; T; Fact; P}
+}

@@ -1,0 +1,12 @@
+digraph ER {
+  graph [rankdir=LR, nodesep=0.8, ranksep=1.1, fontname="Calibri", bgcolor="white", dpi=200];
+  node [shape=plaintext, fontname="Calibri", fontsize=11]; edge [fontname="Calibri", fontsize=10, color="#444444"];
+  Sucursal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>Sucursal</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id_sucursal INT</TD></TR><TR><TD ALIGN="LEFT">nombre VARCHAR(80)</TD></TR><TR><TD ALIGN="LEFT">ciudad VARCHAR(50)</TD></TR><TR><TD ALIGN="LEFT">direccion VARCHAR(150)</TD></TR></TABLE>>];
+  Venta [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>Venta</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id_venta INT</TD></TR><TR><TD ALIGN="LEFT">fecha_venta DATE</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_sucursal INT</TD></TR><TR><TD ALIGN="LEFT">estado VARCHAR(12) CHECK</TD></TR></TABLE>>];
+  DetalleVenta [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>DetalleVenta</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id_detalle INT</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_venta INT</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_producto INT</TD></TR><TR><TD ALIGN="LEFT">cantidad INT CHECK &gt; 0</TD></TR><TR><TD ALIGN="LEFT">precio_unitario DECIMAL(10,2)</TD></TR><TR><TD ALIGN="LEFT">descuento DECIMAL(10,2)</TD></TR></TABLE>>];
+  Producto [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1F3864"><TR><TD BGCOLOR="#1F3864"><FONT COLOR="white"><B>Producto</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> id_producto INT</TD></TR><TR><TD ALIGN="LEFT">nombre VARCHAR(120) UNIQUE</TD></TR><TR><TD ALIGN="LEFT">categoria VARCHAR(60)</TD></TR><TR><TD ALIGN="LEFT">precio_unitario DECIMAL(10,2)</TD></TR><TR><TD ALIGN="LEFT">costo_unitario DECIMAL(10,2)</TD></TR><TR><TD ALIGN="LEFT">stock INT CHECK &gt;= 0</TD></TR></TABLE>>];
+  Sucursal -> Venta [dir=both, arrowtail=teetee, arrowhead=crowodot, label=" 1 : N "];
+  Venta -> DetalleVenta [dir=both, arrowtail=teetee, arrowhead=crowtee, label=" 1 : N "];
+  Producto -> DetalleVenta [dir=both, arrowtail=teetee, arrowhead=crowodot, label=" 1 : N "];
+  {rank=same; Venta; Producto}
+}

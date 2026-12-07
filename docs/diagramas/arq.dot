@@ -1,0 +1,28 @@
+digraph A {
+  graph [rankdir=LR, dpi=200, bgcolor="white", nodesep=0.3, ranksep=0.45, fontname="Calibri", compound=true];
+  node [shape=box, style="rounded,filled", fontname="Calibri", fontsize=11, color="#1F3864", fillcolor="#DCE6F2", penwidth=1.2, margin="0.15,0.08"];
+  edge [color="#444444", fontname="Calibri", fontsize=9, penwidth=1.2];
+  subgraph cluster_src { label="Fuentes"; style="rounded"; color="#7F7F7F"; fontsize=11;
+    pos [label="Registro de ventas\n(usp_RegistrarVenta)", fillcolor="white"];
+    gen [label="Generador de datos\nsimulados (semilla 42)", fillcolor="white"]; }
+  subgraph cluster_bi { label="Solución BI (SQL Server 2022 + Power BI)"; style="rounded"; color="#1F3864"; fontsize=12; fontcolor="#1F3864";
+    oltp [label="BD transaccional\nBD_AndinaComercial\n4 tablas + triggers"];
+    etl  [label="ETL incremental\nusp_ETL_CargarDW", fillcolor="#FBE5D6", color="#C55A11"];
+    dw   [label="Data Warehouse\nestrella 1H + 3D"];
+    pbi  [label="Dashboard\nPower BI (KPI + OLAP)", fillcolor="#E2EFDA", color="#548235"]; 
+    oltp -> etl [label="extracción"]; etl -> dw [label="MERGE /\nINSERT"]; dw -> pbi [label="importación"]; }
+  subgraph cluster_bd { label="Solución Big Data (Apache Spark 3.5 en Colab)"; style="rounded"; color="#C55A11"; fontsize=12; fontcolor="#C55A11";
+    csv  [label="Zona cruda\nCSV"];
+    spk  [label="Procesamiento\nSpark DataFrames\n+ SparkSQL", fillcolor="#FBE5D6", color="#C55A11"];
+    pq   [label="Zona curada\nParquet particionado\n(anio/mes)"];
+    res  [label="Resultados\nmétricas + gráficos", fillcolor="#E2EFDA", color="#548235"];
+    csv -> spk [label="ingesta\nbatch"]; spk -> pq; pq -> spk [style=dashed, label="consultas"]; spk -> res; }
+  subgraph cluster_ops { label="Operación y seguridad"; style="rounded,dashed"; color="#7F7F7F"; fontsize=11;
+    agent [label="SQL Server Agent\nETL 23:00 · backup\ncompleto y log 15 min", fillcolor="white"];
+    rol   [label="Roles: operativo,\nauditor, analista", fillcolor="white"]; }
+  dir [label="Dirección\ngeneral", shape=ellipse, fillcolor="white"];
+  pos -> oltp; gen -> oltp; gen -> csv [label="mismo esquema que\nvw_VentasAnaliticas"];
+  dw -> csv [style=dashed, label="export (integración)"];
+  pbi -> dir; res -> dir [label="decisiones"];
+  agent -> etl [style=dashed, color="#7F7F7F"]; rol -> oltp [style=dashed, color="#7F7F7F"];
+}

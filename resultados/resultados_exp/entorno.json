@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-07T02:43:48",
+  "python": "3.13.18",
+  "pyspark": "4.0.5",
+  "pandas": "2.2.3",
+  "numpy": "2.4.6",
+  "sistema": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "nucleos_logicos": 2,
+  "ram_gb": 13.6,
+  "spark_master": "local[*]",
+  "driver_memory": "6g",
+  "aqe": "desactivado",
+  "semilla": 42,
+  "repeticiones": 3
+}

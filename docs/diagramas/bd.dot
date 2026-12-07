@@ -1,0 +1,12 @@
+digraph B {
+  graph [rankdir=LR, dpi=200, bgcolor="white", nodesep=0.3, ranksep=0.4];
+  node [shape=box, style="rounded,filled", fontname="Calibri", fontsize=11, color="#C55A11", fillcolor="#FBE5D6", margin="0.15,0.08"];
+  edge [color="#444444", fontname="Calibri", fontsize=9];
+  g [label="1. Generación\n(numpy, semilla 42)\n42 mil – 4 M registros", fillcolor="white", color="#7F7F7F"];
+  c [label="2. Zona cruda\nCSV con ruido\n(1 % errores, 0,2 % dup.)", fillcolor="#DCE6F2", color="#1F3864"];
+  l [label="3. Limpieza\ninitcap/trim, filtros,\ndropDuplicates, región"];
+  p [label="4. Zona curada\nParquet (Snappy)\npartitionBy(anio, mes)", fillcolor="#DCE6F2", color="#1F3864"];
+  a [label="5. Análisis\nranking, región-mes,\ncategoría, consulta filtrada"];
+  m [label="6. Medición\nmediciones.csv, resumen.csv\nentorno.json, gráficos", fillcolor="#E2EFDA", color="#548235"];
+  g -> c -> l -> a -> m; c -> p [label="conversión"]; p -> a [label="lectura con\npoda de particiones"];
+}

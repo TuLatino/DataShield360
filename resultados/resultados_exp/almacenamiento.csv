@@ -1,0 +1,4 @@
+formato,tamano_mb,conversion_s
+CSV,279.5,
+Parquet,43.2,23.8
+Parquet particionado (anio/mes),41.7,32.37

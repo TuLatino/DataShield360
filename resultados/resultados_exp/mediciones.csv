@@ -1,0 +1,46 @@
+experimento,escenario,motor,escala,formato,particiones,repeticion,segundos,registros_validos,throughput_reg_s,top1,fecha
+EXP-03,"Spark 42,290",Spark,42290,csv,8.0,1,4.8871,42079,8610.2,Arroz Costeño 5kg,2026-12-07T02:44:59
+EXP-06,"pandas 42,290",pandas,42290,csv,,1,0.1914,42079,219853.1,Arroz Costeño 5kg,2026-12-07T02:44:59
+EXP-03,"Spark 42,290",Spark,42290,csv,8.0,2,4.0571,42079,10371.7,Arroz Costeño 5kg,2026-12-07T02:45:03
+EXP-06,"pandas 42,290",pandas,42290,csv,,2,0.1268,42079,331767.2,Arroz Costeño 5kg,2026-12-07T02:45:03
+EXP-03,"Spark 42,290",Spark,42290,csv,8.0,3,5.8699,42079,7168.6,Arroz Costeño 5kg,2026-12-07T02:45:09
+EXP-06,"pandas 42,290",pandas,42290,csv,,3,0.1986,42079,211860.4,Arroz Costeño 5kg,2026-12-07T02:45:09
+EXP-03,"Spark 250,000",Spark,250000,csv,8.0,1,6.3822,248750,38975.9,Arroz Costeño 5kg,2026-12-07T02:45:16
+EXP-06,"pandas 250,000",pandas,250000,csv,,1,0.6496,248750,382902.1,Arroz Costeño 5kg,2026-12-07T02:45:16
+EXP-03,"Spark 250,000",Spark,250000,csv,8.0,2,7.6452,248750,32536.8,Arroz Costeño 5kg,2026-12-07T02:45:24
+EXP-06,"pandas 250,000",pandas,250000,csv,,2,0.5815,248750,427798.9,Arroz Costeño 5kg,2026-12-07T02:45:25
+EXP-03,"Spark 250,000",Spark,250000,csv,8.0,3,5.3385,248750,46595.1,Arroz Costeño 5kg,2026-12-07T02:45:30
+EXP-06,"pandas 250,000",pandas,250000,csv,,3,0.5732,248750,433979.6,Arroz Costeño 5kg,2026-12-07T02:45:30
+EXP-03,"Spark 1,000,000",Spark,1000000,csv,8.0,1,16.2136,995000,61368.2,Arroz Costeño 5kg,2026-12-07T02:45:47
+EXP-06,"pandas 1,000,000",pandas,1000000,csv,,1,2.3351,995000,426105.0,Arroz Costeño 5kg,2026-12-07T02:45:49
+EXP-03,"Spark 1,000,000",Spark,1000000,csv,8.0,2,16.4591,995000,60452.7,Arroz Costeño 5kg,2026-12-07T02:46:06
+EXP-06,"pandas 1,000,000",pandas,1000000,csv,,2,3.4052,995000,292197.5,Arroz Costeño 5kg,2026-12-07T02:46:09
+EXP-03,"Spark 1,000,000",Spark,1000000,csv,8.0,3,15.4014,995000,64604.4,Arroz Costeño 5kg,2026-12-07T02:46:24
+EXP-06,"pandas 1,000,000",pandas,1000000,csv,,3,2.2378,995000,444630.2,Arroz Costeño 5kg,2026-12-07T02:46:27
+EXP-03,"Spark 4,000,000",Spark,4000000,csv,8.0,1,58.8847,3980000,67589.7,Arroz Costeño 5kg,2026-12-07T02:47:26
+EXP-06,"pandas 4,000,000",pandas,4000000,csv,,1,9.8741,3980000,403075.5,Arroz Costeño 5kg,2026-12-07T02:47:36
+EXP-03,"Spark 4,000,000",Spark,4000000,csv,8.0,2,56.1962,3980000,70823.3,Arroz Costeño 5kg,2026-12-07T02:48:32
+EXP-06,"pandas 4,000,000",pandas,4000000,csv,,2,11.2683,3980000,353201.8,Arroz Costeño 5kg,2026-12-07T02:48:43
+EXP-03,"Spark 4,000,000",Spark,4000000,csv,8.0,3,60.1477,3980000,66170.4,Arroz Costeño 5kg,2026-12-07T02:49:43
+EXP-06,"pandas 4,000,000",pandas,4000000,csv,,3,10.7483,3980000,370289.9,Arroz Costeño 5kg,2026-12-07T02:49:54
+EXP-04,2 particiones,Spark,1000000,csv,2.0,1,15.4407,995000,64440.2,Arroz Costeño 5kg,2026-12-07T02:50:10
+EXP-04,2 particiones,Spark,1000000,csv,2.0,2,14.0142,995000,70999.3,Arroz Costeño 5kg,2026-12-07T02:50:24
+EXP-04,2 particiones,Spark,1000000,csv,2.0,3,15.0604,995000,66067.2,Arroz Costeño 5kg,2026-12-07T02:50:39
+EXP-04,8 particiones,Spark,1000000,csv,8.0,1,15.0191,995000,66249.1,Arroz Costeño 5kg,2026-12-07T02:50:54
+EXP-04,8 particiones,Spark,1000000,csv,8.0,2,15.0762,995000,65998.0,Arroz Costeño 5kg,2026-12-07T02:51:09
+EXP-04,8 particiones,Spark,1000000,csv,8.0,3,15.1891,995000,65507.4,Arroz Costeño 5kg,2026-12-07T02:51:24
+EXP-04,32 particiones,Spark,1000000,csv,32.0,1,18.4231,995000,54008.2,Arroz Costeño 5kg,2026-12-07T02:51:43
+EXP-04,32 particiones,Spark,1000000,csv,32.0,2,18.5094,995000,53756.4,Arroz Costeño 5kg,2026-12-07T02:52:01
+EXP-04,32 particiones,Spark,1000000,csv,32.0,3,17.1472,995000,58026.9,Arroz Costeño 5kg,2026-12-07T02:52:18
+EXP-04,200 particiones,Spark,1000000,csv,200.0,1,30.828,995000,32275.9,Arroz Costeño 5kg,2026-12-07T02:52:49
+EXP-04,200 particiones,Spark,1000000,csv,200.0,2,29.2908,995000,33969.7,Arroz Costeño 5kg,2026-12-07T02:53:18
+EXP-04,200 particiones,Spark,1000000,csv,200.0,3,30.0433,995000,33118.9,Arroz Costeño 5kg,2026-12-07T02:53:48
+EXP-05,Consulta dic-2025 | CSV,Spark,4000000,CSV,8.0,1,13.8896,4000000,287985.2,54 grupos,2026-12-07T02:55:13
+EXP-05,Consulta dic-2025 | CSV,Spark,4000000,CSV,8.0,2,13.601,4000000,294095.2,54 grupos,2026-12-07T02:55:27
+EXP-05,Consulta dic-2025 | CSV,Spark,4000000,CSV,8.0,3,13.7649,4000000,290593.7,54 grupos,2026-12-07T02:55:41
+EXP-05,Consulta dic-2025 | Parquet,Spark,4000000,Parquet,8.0,1,2.7353,4000000,1462342.1,54 grupos,2026-12-07T02:55:46
+EXP-05,Consulta dic-2025 | Parquet,Spark,4000000,Parquet,8.0,2,2.1087,4000000,1896893.3,54 grupos,2026-12-07T02:55:48
+EXP-05,Consulta dic-2025 | Parquet,Spark,4000000,Parquet,8.0,3,1.1769,4000000,3398865.5,54 grupos,2026-12-07T02:55:49
+EXP-05,Consulta dic-2025 | Parquet particionado,Spark,4000000,Parquet particionado,8.0,1,0.5881,4000000,6801079.4,54 grupos,2026-12-07T02:55:51
+EXP-05,Consulta dic-2025 | Parquet particionado,Spark,4000000,Parquet particionado,8.0,2,0.7579,4000000,5277431.7,54 grupos,2026-12-07T02:55:52
+EXP-05,Consulta dic-2025 | Parquet particionado,Spark,4000000,Parquet particionado,8.0,3,0.6751,4000000,5924847.2,54 grupos,2026-12-07T02:55:52
